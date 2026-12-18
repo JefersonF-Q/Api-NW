@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Reporte_Clientes_Admin" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30" whenNoDataType="NoDataSection" uuid="b698115a-c782-4109-9aec-9ab5356a57b8">
+<parameter name="logo" class="java.io.InputStream"></parameter>
+<queryString language="SQL"><![CDATA[SELECT idcliente, nombres, apellidos, dni, correo, fecha_registro, total_cuentas, saldo_total
+FROM vista_reporte_clientes
+ORDER BY apellidos, nombres]]></queryString>
+<field name="idcliente" class="java.lang.Long"/>
+<field name="nombres" class="java.lang.String"/>
+<field name="apellidos" class="java.lang.String"/>
+<field name="dni" class="java.lang.String"/>
+<field name="correo" class="java.lang.String"/>
+<field name="fecha_registro" class="java.sql.Timestamp"/>
+<field name="total_cuentas" class="java.lang.Long"/>
+<field name="saldo_total" class="java.math.BigDecimal"/>
+<variable name="vClientes" class="java.lang.Integer" resetType="Report" calculation="Count"><variableExpression><![CDATA[$F{idcliente}]]></variableExpression></variable>
+<variable name="vCuentas" class="java.lang.Long" resetType="Report" calculation="Sum"><variableExpression><![CDATA[$F{total_cuentas}]]></variableExpression></variable>
+<variable name="vSaldo" class="java.math.BigDecimal" resetType="Report" calculation="Sum"><variableExpression><![CDATA[$F{saldo_total}]]></variableExpression></variable>
+<title>
+<band height="70" splitType="Stretch">
+<image scaleImage="RetainShape" onErrorType="Blank">
+<reportElement x="0" y="0" width="52" height="52" uuid="408c6265-b643-4b7c-a3ce-a8bdc3a0ba57"/>
+<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+</image>
+<staticText>
+<reportElement x="62" y="4" width="260" height="28" forecolor="#0B1B3A" uuid="ffa9b93f-987c-4519-8946-5759b20f38b7"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="20" isBold="true"/></textElement>
+<text><![CDATA[NovaWallet]]></text>
+</staticText>
+<staticText>
+<reportElement x="62" y="32" width="260" height="16" forecolor="#64748B" uuid="c8ac9704-a684-4c88-a940-26d344d2097e"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+<text><![CDATA[Banca digital]]></text>
+</staticText>
+<staticText>
+<reportElement x="195" y="4" width="340" height="28" forecolor="#0B1B3A" uuid="fc9e3949-444e-4b97-bf98-f8e8c6b87070"></reportElement>
+
+<textElement textAlignment="Right" verticalAlignment="Middle"><font size="15" isBold="true"/></textElement>
+<text><![CDATA[Reporte de clientes]]></text>
+</staticText>
+<textField isBlankWhenNull="true">
+<reportElement x="195" y="32" width="340" height="16" forecolor="#64748B" uuid="3af70905-f69b-413b-b65a-736866f90097"></reportElement>
+
+<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+<textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+</textField>
+<staticText>
+<reportElement x="0" y="58" width="535" height="2" forecolor="#1D4ED8" mode="Opaque" backcolor="#1D4ED8" uuid="0f9b870b-62e1-4450-a85a-81e83d46a4a8"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+<text><![CDATA[ ]]></text>
+</staticText>
+</band>
+</title>
+<columnHeader>
+<band height="24" splitType="Stretch">
+<staticText>
+<reportElement x="0" y="0" width="62" height="24" forecolor="#FFFFFF" mode="Opaque" backcolor="#0B1B3A" uuid="03f8bac2-5dd0-470b-bb6b-17d4ee2215a1"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+<text><![CDATA[DNI]]></text>
+</staticText>
+<staticText>
+<reportElement x="62" y="0" width="150" height="24" forecolor="#FFFFFF" mode="Opaque" backcolor="#0B1B3A" uuid="8897b228-6bcd-4fed-83fe-9b021d44db2a"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+<text><![CDATA[Cliente]]></text>
+</staticText>
+<staticText>
+<reportElement x="212" y="0" width="138" height="24" forecolor="#FFFFFF" mode="Opaque" backcolor="#0B1B3A" uuid="0f4c5752-e6b8-404b-b3eb-7a5660506603"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+<text><![CDATA[Correo]]></text>
+</staticText>
+<staticText>
+<reportElement x="350" y="0" width="70" height="24" forecolor="#FFFFFF" mode="Opaque" backcolor="#0B1B3A" uuid="5ae2c279-e3f1-4151-8590-79a28a21dd59"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+<text><![CDATA[Registro]]></text>
+</staticText>
+<staticText>
+<reportElement x="420" y="0" width="45" height="24" forecolor="#FFFFFF" mode="Opaque" backcolor="#0B1B3A" uuid="3acf2058-96cc-411c-8708-fa99345dc39f"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+<text><![CDATA[Cuentas]]></text>
+</staticText>
+<staticText>
+<reportElement x="465" y="0" width="70" height="24" forecolor="#FFFFFF" mode="Opaque" backcolor="#0B1B3A" uuid="c187e213-4fd6-4cdf-8bab-0104d65aafaf"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+<text><![CDATA[Saldo (S/)]]></text>
+</staticText>
+</band>
+</columnHeader>
+<detail>
+<band height="22" splitType="Stretch">
+<staticText>
+<reportElement x="0" y="0" width="535" height="22" forecolor="#F1F5F9" mode="Opaque" backcolor="#F1F5F9" uuid="315dc2a7-9b2a-4c2e-9241-8074461a0968"><printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+<text><![CDATA[ ]]></text>
+</staticText>
+<textField isBlankWhenNull="true">
+<reportElement x="0" y="0" width="62" height="22" forecolor="#0F172A" uuid="7c449263-d306-4e4b-85fd-b10758b6e4d8"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+<textFieldExpression><![CDATA[$F{dni}]]></textFieldExpression>
+</textField>
+<textField isBlankWhenNull="true">
+<reportElement x="62" y="0" width="150" height="22" forecolor="#0F172A" uuid="2ff7132a-dc42-4438-ad25-7a1d2b5e91bc"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="8"/></textElement>
+<textFieldExpression><![CDATA[$F{apellidos} + ", " + $F{nombres}]]></textFieldExpression>
+</textField>
+<textField isBlankWhenNull="true">
+<reportElement x="212" y="0" width="138" height="22" forecolor="#64748B" uuid="2d4da50b-73c6-4cd2-8016-ee421b14267c"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="8"/></textElement>
+<textFieldExpression><![CDATA[$F{correo}]]></textFieldExpression>
+</textField>
+<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+<reportElement x="350" y="0" width="70" height="22" forecolor="#0F172A" uuid="52d5a970-95d2-45bb-b1dc-8b0613425ffe"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="8"/></textElement>
+<textFieldExpression><![CDATA[$F{fecha_registro}]]></textFieldExpression>
+</textField>
+<textField isBlankWhenNull="true">
+<reportElement x="420" y="0" width="45" height="22" forecolor="#0F172A" uuid="d0c720f2-261d-488d-ba0c-7ba9977ec5b1"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement>
+<textFieldExpression><![CDATA[$F{total_cuentas}]]></textFieldExpression>
+</textField>
+<textField pattern="#,##0.00" isBlankWhenNull="true">
+<reportElement x="465" y="0" width="70" height="22" forecolor="#0F172A" uuid="82423bd6-d1b8-4a05-9ae6-90ad707b22b2"></reportElement>
+<box leftPadding="4" rightPadding="4"/>
+<textElement textAlignment="Right" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+<textFieldExpression><![CDATA[$F{saldo_total}]]></textFieldExpression>
+</textField>
+</band>
+</detail>
+<pageFooter>
+<band height="24" splitType="Stretch">
+<staticText>
+<reportElement x="0" y="2" width="535" height="1" forecolor="#E2E8F0" mode="Opaque" backcolor="#E2E8F0" uuid="8d209624-2427-47f8-ae63-deaffd93c2a9"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+<text><![CDATA[ ]]></text>
+</staticText>
+<staticText>
+<reportElement x="0" y="6" width="415" height="16" forecolor="#64748B" uuid="17a25331-bc3c-4666-b67a-f098093a4fef"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="8"/></textElement>
+<text><![CDATA[NovaWallet - Documento generado automáticamente]]></text>
+</staticText>
+<textField isBlankWhenNull="true">
+<reportElement x="415" y="6" width="80" height="16" forecolor="#64748B" uuid="baabea7f-552f-4a67-869d-a49d5b03c200"></reportElement>
+
+<textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
+<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de "]]></textFieldExpression>
+</textField>
+<textField isBlankWhenNull="true" evaluationTime="Report">
+<reportElement x="495" y="6" width="40" height="16" forecolor="#64748B" uuid="e76ab8c4-63a3-4fd4-9987-5158a0551772"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="8"/></textElement>
+<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+</textField>
+</band>
+</pageFooter>
+<summary>
+<band height="60" splitType="Stretch">
+<staticText>
+<reportElement x="0" y="14" width="171" height="16" forecolor="#64748B" mode="Opaque" backcolor="#F1F5F9" uuid="8f5db2dd-ef4c-45dc-be3f-26faf2933a4d"></reportElement>
+<box leftPadding="8" rightPadding="8"/>
+<textElement textAlignment="Left" verticalAlignment="Bottom"><font size="8"/></textElement>
+<text><![CDATA[CLIENTES REGISTRADOS]]></text>
+</staticText>
+<textField isBlankWhenNull="true">
+<reportElement x="0" y="30" width="171" height="26" forecolor="#0B1B3A" mode="Opaque" backcolor="#F1F5F9" uuid="f5617bca-424c-420e-bd8b-dfefee9993e3"></reportElement>
+<box leftPadding="8" rightPadding="8"/>
+<textElement textAlignment="Left" verticalAlignment="Top"><font size="14" isBold="true"/></textElement>
+<textFieldExpression><![CDATA[String.valueOf($V{vClientes})]]></textFieldExpression>
+</textField>
+<staticText>
+<reportElement x="182" y="14" width="171" height="16" forecolor="#64748B" mode="Opaque" backcolor="#F1F5F9" uuid="7a3a80b5-fc2c-4cb1-87c0-de70d1c891c9"></reportElement>
+<box leftPadding="8" rightPadding="8"/>
+<textElement textAlignment="Left" verticalAlignment="Bottom"><font size="8"/></textElement>
+<text><![CDATA[CUENTAS ABIERTAS]]></text>
+</staticText>
+<textField isBlankWhenNull="true">
+<reportElement x="182" y="30" width="171" height="26" forecolor="#0B1B3A" mode="Opaque" backcolor="#F1F5F9" uuid="d12361e4-b20b-47bf-94a2-29134a1b68fb"></reportElement>
+<box leftPadding="8" rightPadding="8"/>
+<textElement textAlignment="Left" verticalAlignment="Top"><font size="14" isBold="true"/></textElement>
+<textFieldExpression><![CDATA[String.valueOf($V{vCuentas})]]></textFieldExpression>
+</textField>
+<staticText>
+<reportElement x="364" y="14" width="171" height="16" forecolor="#64748B" mode="Opaque" backcolor="#F1F5F9" uuid="8b0908d9-cad5-4ba2-b694-aceec9bd669c"></reportElement>
+<box leftPadding="8" rightPadding="8"/>
+<textElement textAlignment="Left" verticalAlignment="Bottom"><font size="8"/></textElement>
+<text><![CDATA[SALDO TOTAL]]></text>
+</staticText>
+<textField isBlankWhenNull="true">
+<reportElement x="364" y="30" width="171" height="26" forecolor="#0B1B3A" mode="Opaque" backcolor="#F1F5F9" uuid="477cd28d-79b8-4352-8b46-17c1cfae7c58"></reportElement>
+<box leftPadding="8" rightPadding="8"/>
+<textElement textAlignment="Left" verticalAlignment="Top"><font size="14" isBold="true"/></textElement>
+<textFieldExpression><![CDATA["S/ " + new java.text.DecimalFormat("#,##0.00").format($V{vSaldo})]]></textFieldExpression>
+</textField>
+</band>
+</summary>
+<noData>
+<band height="120" splitType="Stretch">
+<image scaleImage="RetainShape" onErrorType="Blank">
+<reportElement x="0" y="0" width="52" height="52" uuid="82cbc0cc-6dca-468e-ba71-4b5794c0b1b3"/>
+<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+</image>
+<staticText>
+<reportElement x="62" y="12" width="300" height="28" forecolor="#0B1B3A" uuid="497174bf-9d29-4271-b359-61db6b8c3598"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="20" isBold="true"/></textElement>
+<text><![CDATA[NovaWallet]]></text>
+</staticText>
+<staticText>
+<reportElement x="0" y="58" width="535" height="2" forecolor="#1D4ED8" mode="Opaque" backcolor="#1D4ED8" uuid="a4f333d5-abf9-46f8-b3df-fb2cd4b1ca1d"></reportElement>
+
+<textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement>
+<text><![CDATA[ ]]></text>
+</staticText>
+<staticText>
+<reportElement x="0" y="76" width="535" height="28" forecolor="#64748B" uuid="6e6da110-6cd3-42ac-b146-4d474f28462a"></reportElement>
+
+<textElement textAlignment="Center" verticalAlignment="Middle"><font size="12"/></textElement>
+<text><![CDATA[No se encontraron registros para los criterios indicados.]]></text>
+</staticText>
+</band>
+</noData>
+</jasperReport>
